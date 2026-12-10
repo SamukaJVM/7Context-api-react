@@ -12,7 +12,12 @@ const Home = () => {
     const { counter } = useCounterContext();
 
     // 5 - contexto mais complexo
-    const { color } = useTitleColorContext();
+    const { color, dispatch } = useTitleColorContext();
+
+    // 6 - alterando contexto complexo
+    const setTitleColor = (color) => {
+        dispatch({ type: color });
+    };
 
     return (
         <>
@@ -20,6 +25,10 @@ const Home = () => {
             <p>Valor contador: {counter}</p>
             {/* 3 - alterar o valor do contexto */}
             <ChangeCounter />
+            <div>
+                <button onClick={() => setTitleColor("RED")}>Vermelho</button>
+                <button onClick={() => setTitleColor("BLUE")}>Azul</button>
+            </div>
         </>
     );
 };
