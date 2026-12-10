@@ -1,4 +1,9 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.css'
+import Home from './pages/Home'
+import Products from './pages/Products'
+import About from './pages/About'
+import Navbar from './components/Navbar'
 
 function App() {
 
@@ -6,6 +11,14 @@ function App() {
     <>
       <div className="App">
         <h1>Context API do React</h1>
+        <BrowserRouter>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="products" element={<Products />} />
+            <Route path="about" element={<About />} />
+          </Routes>
+        </BrowserRouter>
       </div>
     </>
   )
